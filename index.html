@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdullah Hisham Radwan | Technical Office Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #0e2218;
+    --green-mid: #1a3d2b;
+    --green-light: #2c5f42;
+    --sand: #c8b99a;
+    --sand-light: #e8ddd0;
+    --cream: #f5f0e8;
+    --cream-warm: #faf7f2;
+    --copper: #a0734a;
+    --copper-light: #c99a72;
+    --text-dark: #1a1a18;
+    --text-mid: #4a4a45;
+    --text-muted: #888880;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream-warm);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1.4rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background .4s, backdrop-filter .4s;
+  }
+  nav.scrolled {
+    background: rgba(14,34,24,0.92);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garant', serif;
+    font-size: 1.3rem; font-weight: 600; letter-spacing: .05em;
+    color: var(--white); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,.75); text-decoration: none;
+    font-size: .8rem; font-weight: 400; letter-spacing: .12em; text-transform: uppercase;
+    transition: color .25s;
+  }
+  .nav-links a:hover { color: var(--sand-light); }
+
+  .lang-toggle {
+    display: flex; align-items: center; gap: 0;
+    border: 1px solid rgba(200,185,154,.35);
+    overflow: hidden; flex-shrink: 0;
+  }
+  .lang-btn {
+    background: none; border: none; cursor: pointer;
+    color: rgba(255,255,255,.55); font-family: 'Jost', sans-serif;
+    font-size: .7rem; font-weight: 500; letter-spacing: .1em;
+    padding: .35rem .75rem; transition: all .2s;
+  }
+  .lang-btn.active { background: var(--copper); color: var(--white); }
+  .lang-btn:hover:not(.active) { color: var(--sand-light); background: rgba(255,255,255,.06); }
+  .lang-divider { width: 1px; height: 1.2rem; background: rgba(200,185,154,.25); }
+  [dir="rtl"] body { font-family: 'Jost', sans-serif; }
+  .rtl-font { font-family: 'Cairo', 'Jost', sans-serif; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--green-deep);
+    display: grid; grid-template-columns: 1fr 1fr;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0; opacity: .06;
+    background-image: repeating-linear-gradient(
+      45deg, var(--sand) 0, var(--sand) 1px,
+      transparent 0, transparent 50%
+    );
+    background-size: 40px 40px;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 7rem 4rem 5rem;
+    position: relative; z-index: 2;
+  }
+  .hero-tag {
+    display: inline-block;
+    border: 1px solid var(--copper-light);
+    color: var(--copper-light);
+    font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+    padding: .45rem 1rem; margin-bottom: 2rem;
+    width: fit-content;
+  }
+  .hero-name {
+    font-family: 'Cormorant Garant', serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 1.2rem;
+  }
+  .hero-name em { font-style: italic; color: var(--sand); }
+  .hero-title {
+    font-size: .85rem; font-weight: 300; letter-spacing: .1em;
+    color: rgba(255,255,255,.55); text-transform: uppercase;
+    margin-bottom: 3rem; line-height: 1.8;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: .8rem;
+    background: var(--copper); color: var(--white);
+    text-decoration: none; padding: .9rem 2rem;
+    font-size: .8rem; letter-spacing: .1em; text-transform: uppercase;
+    transition: background .25s, transform .25s;
+    width: fit-content;
+  }
+  .hero-cta:hover { background: var(--copper-light); transform: translateY(-2px); }
+  .hero-cta .arrow { transition: transform .25s; }
+  .hero-cta:hover .arrow { transform: translateX(4px); }
+
+  .hero-right {
+    position: relative; z-index: 2;
+    display: flex; align-items: flex-end;
+  }
+  .hero-image-placeholder {
+    width: 100%; height: 75%;
+    background: linear-gradient(180deg, var(--green-mid) 0%, var(--green-light) 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero-image-placeholder::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='130' r='60' fill='%232c5f4220'/%3E%3Cellipse cx='70' cy='160' rx='40' ry='20' fill='%232c5f4230'/%3E%3Cellipse cx='130' cy='165' rx='35' ry='15' fill='%232c5f4225'/%3E%3C/svg%3E") center/cover;
+  }
+  .hero-photo-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(14,34,24,.7); backdrop-filter: blur(8px);
+    padding: 1.2rem 1.5rem; text-align: center;
+    color: var(--sand-light); font-size: .75rem; letter-spacing: .1em;
+  }
+  .hero-stats {
+    position: absolute; right: 0; top: 35%;
+    display: flex; flex-direction: column; gap: 1px;
+    z-index: 3;
+  }
+  .stat-pill {
+    background: var(--green-deep);
+    padding: 1rem 1.5rem; min-width: 140px;
+    border-left: 2px solid var(--copper);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garant', serif;
+    font-size: 2rem; font-weight: 600; color: var(--sand);
+    line-height: 1;
+  }
+  .stat-lbl {
+    font-size: .65rem; color: rgba(255,255,255,.5);
+    letter-spacing: .1em; text-transform: uppercase; margin-top: .25rem;
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    color: rgba(255,255,255,.35); font-size: .65rem; letter-spacing: .12em;
+    text-transform: uppercase; z-index: 5;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  .scroll-hint svg { opacity: .4; }
+  @keyframes bounce { 0%,100%{transform: translateX(-50%) translateY(0)} 50%{transform: translateX(-50%) translateY(6px)} }
+
+  /* ── SECTION BASE ── */
+  section { padding: 7rem 4rem; }
+  .section-label {
+    font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--copper); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: .8rem;
+  }
+  .section-label::before {
+    content: ''; width: 2.5rem; height: 1px; background: var(--copper);
+  }
+  .section-title {
+    font-family: 'Cormorant Garant', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 300; line-height: 1.1;
+    color: var(--green-deep);
+  }
+  .section-title em { font-style: italic; color: var(--copper); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--cream-warm); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1.4fr;
+    gap: 6rem; align-items: start; margin-top: 4rem;
+  }
+  .about-image-wrap {
+    position: relative;
+  }
+  .about-image {
+    width: 100%; aspect-ratio: 3/4;
+    background: var(--green-mid);
+    position: relative; overflow: hidden;
+  }
+  .about-image-inner {
+    width: 100%; height: 100%;
+    background: linear-gradient(160deg, var(--green-light), var(--green-deep));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garant', serif;
+    font-size: 1rem; color: rgba(255,255,255,.25);
+    letter-spacing: .1em; text-align: center;
+  }
+  .about-accent-box {
+    position: absolute; bottom: -1.5rem; right: -1.5rem;
+    background: var(--copper); padding: 1.5rem 2rem;
+    font-family: 'Cormorant Garant', serif;
+    font-size: 2.5rem; font-weight: 300; color: var(--white);
+    line-height: 1;
+  }
+  .about-accent-box span {
+    display: block; font-size: .65rem; font-family: 'Jost', sans-serif;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: rgba(255,255,255,.7); margin-top: .3rem;
+  }
+  .about-text h3 {
+    font-family: 'Cormorant Garant', serif;
+    font-size: 1.8rem; font-weight: 300; color: var(--green-deep);
+    margin-bottom: 1.5rem; line-height: 1.4;
+  }
+  .about-text p {
+    font-size: .95rem; line-height: 1.85; color: var(--text-mid);
+    margin-bottom: 1.2rem; font-weight: 300;
+  }
+  .about-details {
+    margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr;
+    gap: .8rem 2rem;
+  }
+  .about-detail {
+    display: flex; flex-direction: column;
+    border-bottom: 1px solid var(--sand-light); padding-bottom: .8rem;
+  }
+  .about-detail-label {
+    font-size: .65rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--copper); margin-bottom: .25rem;
+  }
+  .about-detail-value {
+    font-size: .9rem; color: var(--green-deep); font-weight: 400;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--green-deep); }
+  #skills .section-title { color: var(--sand-light); }
+  #skills .section-label { color: var(--copper-light); }
+  #skills .section-label::before { background: var(--copper-light); }
+
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 4rem;
+  }
+  .skill-card {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(200,185,154,.15);
+    padding: 2rem 1.8rem;
+    transition: background .3s, border-color .3s, transform .3s;
+    cursor: default;
+  }
+  .skill-card:hover {
+    background: rgba(160,115,74,.1);
+    border-color: rgba(200,185,154,.4);
+    transform: translateY(-4px);
+  }
+  .skill-icon {
+    width: 2.5rem; height: 2.5rem;
+    background: var(--copper); display: flex;
+    align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+  }
+  .skill-icon svg { width: 1.2rem; height: 1.2rem; fill: var(--white); }
+  .skill-card h4 {
+    font-family: 'Cormorant Garant', serif;
+    font-size: 1.3rem; font-weight: 400;
+    color: var(--sand-light); margin-bottom: .8rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .skill-tag {
+    font-size: .65rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--sand); border: 1px solid rgba(200,185,154,.3);
+    padding: .3rem .6rem;
+  }
+
+  .tools-row {
+    margin-top: 3rem; padding-top: 2.5rem;
+    border-top: 1px solid rgba(200,185,154,.15);
+    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  }
+  .tools-label {
+    font-size: .65rem; letter-spacing: .18em; color: var(--copper-light);
+    text-transform: uppercase; flex-shrink: 0; margin-right: .5rem;
+  }
+  .tool-badge {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(200,185,154,.2);
+    color: rgba(255,255,255,.6); font-size: .75rem; padding: .4rem .9rem;
+    transition: all .2s;
+  }
+  .tool-badge:hover { background: rgba(160,115,74,.2); color: var(--sand-light); }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--cream); }
+  .projects-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 3.5rem;
+  }
+  .projects-filter {
+    display: flex; gap: .5rem;
+  }
+  .filter-btn {
+    background: none; border: 1px solid var(--sand);
+    color: var(--text-mid); font-family: 'Jost', sans-serif;
+    font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
+    padding: .45rem 1rem; cursor: pointer; transition: all .2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--green-deep); border-color: var(--green-deep); color: var(--white);
+  }
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--white); overflow: hidden;
+    border: 1px solid var(--sand-light);
+    transition: transform .35s, box-shadow .35s;
+    cursor: pointer; text-decoration: none; color: inherit;
+    display: block;
+  }
+  .project-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(14,34,24,.12); }
+  .project-thumb {
+    aspect-ratio: 4/3; background: var(--green-mid);
+    position: relative; overflow: hidden;
+  }
+  .project-thumb-inner {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garant', serif;
+    font-size: .85rem; color: rgba(255,255,255,.3);
+    letter-spacing: .08em; text-align: center; padding: 1rem;
+    transition: transform .5s;
+  }
+  .project-card:hover .project-thumb-inner { transform: scale(1.05); }
+  .project-type-badge {
+    position: absolute; top: 1rem; left: 1rem;
+    background: var(--copper); color: var(--white);
+    font-size: .6rem; letter-spacing: .12em; text-transform: uppercase;
+    padding: .3rem .7rem;
+  }
+  .project-info { padding: 1.5rem; }
+  .project-info h3 {
+    font-family: 'Cormorant Garant', serif;
+    font-size: 1.3rem; font-weight: 400;
+    color: var(--green-deep); margin-bottom: .4rem;
+  }
+  .project-info p { font-size: .8rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem; }
+  .project-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid var(--sand-light); padding-top: .8rem;
+  }
+  .project-meta span { font-size: .7rem; color: var(--text-muted); letter-spacing: .05em; }
+  .project-arrow {
+    width: 1.5rem; height: 1.5rem; background: var(--green-deep);
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s;
+  }
+  .project-card:hover .project-arrow { background: var(--copper); }
+  .project-arrow svg { width: .6rem; fill: var(--white); }
+
+  /* big project card */
+  .project-card.big { grid-column: span 2; }
+  .project-card.big .project-thumb { aspect-ratio: 16/7; }
+
+  /* ── SERVICES ── */
+  #services {
+    background: var(--sand-light);
+  }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; margin-top: 4rem;
+    background: var(--sand);
+  }
+  .service-item {
+    background: var(--sand-light); padding: 2.5rem 2rem;
+    transition: background .3s;
+  }
+  .service-item:hover { background: var(--white); }
+  .service-num {
+    font-family: 'Cormorant Garant', serif;
+    font-size: 3rem; font-weight: 300; color: var(--copper-light); opacity: .5;
+    line-height: 1; margin-bottom: 1.2rem;
+  }
+  .service-item h4 {
+    font-family: 'Cormorant Garant', serif;
+    font-size: 1.25rem; font-weight: 400;
+    color: var(--green-deep); margin-bottom: .8rem; line-height: 1.3;
+  }
+  .service-item p { font-size: .8rem; color: var(--text-mid); line-height: 1.7; font-weight: 300; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--green-deep); }
+  #contact .section-title { color: var(--sand-light); }
+  #contact .section-label { color: var(--copper-light); }
+  #contact .section-label::before { background: var(--copper-light); }
+
+  .contact-grid {
+    display: grid; grid-template-columns: 1.2fr 1fr;
+    gap: 6rem; margin-top: 4rem; align-items: start;
+  }
+  .contact-intro {
+    font-family: 'Cormorant Garant', serif;
+    font-size: 1.6rem; font-weight: 300; line-height: 1.5;
+    color: rgba(255,255,255,.65); margin-bottom: 2.5rem;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 1.2rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    color: rgba(255,255,255,.6); text-decoration: none; font-size: .9rem;
+    font-weight: 300; transition: color .2s;
+    padding-bottom: 1.2rem; border-bottom: 1px solid rgba(200,185,154,.1);
+  }
+  .contact-link:hover { color: var(--sand-light); }
+  .contact-link-icon {
+    width: 2rem; height: 2rem; border: 1px solid rgba(200,185,154,.2);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    transition: border-color .2s, background .2s;
+  }
+  .contact-link:hover .contact-link-icon {
+    border-color: var(--copper-light); background: rgba(160,115,74,.15);
+  }
+  .contact-link-icon svg { width: .85rem; fill: var(--copper-light); }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: .4rem; }
+  .form-group label {
+    font-size: .65rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--copper-light);
+  }
+  .form-group input, .form-group textarea {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(200,185,154,.2); border-radius: 0;
+    color: var(--white); font-family: 'Jost', sans-serif; font-size: .9rem;
+    padding: .8rem 1rem; outline: none; transition: border-color .2s;
+    resize: none;
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: rgba(200,185,154,.5);
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder {
+    color: rgba(255,255,255,.2);
+  }
+  .form-submit {
+    background: var(--copper); color: var(--white);
+    border: none; padding: 1rem 2rem;
+    font-family: 'Jost', sans-serif; font-size: .8rem;
+    letter-spacing: .12em; text-transform: uppercase;
+    cursor: pointer; transition: background .25s, transform .25s;
+    width: fit-content; margin-top: .5rem;
+  }
+  .form-submit:hover { background: var(--copper-light); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-dark);
+    padding: 2rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garant', serif;
+    font-size: 1.1rem; color: var(--sand-light); font-weight: 300;
+    letter-spacing: .05em;
+  }
+  .footer-copy { font-size: .7rem; color: var(--text-muted); letter-spacing: .05em; }
+
+  /* ── ANIMATIONS ── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+  .reveal-delay-4 { transition-delay: .4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { gap: 1.5rem; }
+    section { padding: 5rem 2rem; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 8rem 2rem 3rem; }
+    .hero-right { display: none; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.big { grid-column: span 1; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <ul class="nav-links">
+    <li><a href="#about"    data-en="About"     data-ar="عن نفسي">About</a></li>
+    <li><a href="#projects" data-en="Portfolio"  data-ar="أعمالي">Portfolio</a></li>
+    <li><a href="#skills"   data-en="Skills"     data-ar="مهاراتي">Skills</a></li>
+    <li><a href="#contact"  data-en="Contact"    data-ar="تواصل">Contact</a></li>
+  </ul>
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+    <div class="lang-divider"></div>
+    <button class="lang-btn" id="btn-ar" onclick="setLang('ar')">AR</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-left">
+    <h1 class="hero-name">
+      Abdullah<br><em>Hisham</em> Radwan
+    </h1>
+    <p class="hero-title" data-en="Technical Office Engineer" data-ar="مهندس مكتب فني">
+      Technical Office Engineer
+    </p>
+    <style>
+      .hero-title {
+        display: inline-block !important;
+        border: 1px solid var(--copper-light) !important;
+        color: var(--copper-light) !important;
+        font-size: .7rem !important;
+        letter-spacing: .18em !important;
+        text-transform: uppercase !important;
+        padding: .45rem 1rem !important;
+        margin-bottom: 2rem !important;
+        font-weight: 400 !important;
+        width: fit-content !important;
+        line-height: 1.4 !important;
+      }
+    </style>
+    <a href="#projects" class="hero-cta">
+      <span data-en="View My Work" data-ar="شاهد أعمالي">View My Work</span> <span class="arrow">→</span>
+    </a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-image-placeholder">
+      <div class="hero-photo-label">
+        📷 ضع صورتك المهنية هنا
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-pill">
+        <div class="stat-num">5+</div>
+        <div class="stat-lbl" data-en="Years Experience" data-ar="سنوات خبرة">Years Experience</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-num">30+</div>
+        <div class="stat-lbl" data-en="Projects Completed" data-ar="مشروع منجز">Projects Completed</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-num">12+</div>
+        <div class="stat-lbl" data-en="Happy Clients" data-ar="عميل راضٍ">Happy Clients</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span data-en="Scroll" data-ar="تمرير">Scroll</span>
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7l6 6 6-6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label reveal" data-en="About Me" data-ar="عن نفسي">About Me</div>
+  <div class="about-grid" style="grid-template-columns: 1fr;">
+    <div class="about-text">
+      <div class="section-title reveal" style="font-size:2.5rem;" data-en="Building <em>technical</em><br>solutions that last" data-ar="حلول <em>تقنية</em><br>تدوم للأبد">
+        Building <em>technical</em><br>solutions that last
+      </div>
+      <p class="reveal reveal-delay-1" style="margin-top:1.5rem;"
+         data-en="A fresh graduate Technical Office Engineer with good knowledge in landscape irrigation systems — including sprinkler networks, drip irrigation, submainline design, and BOQ preparation."
+         data-ar="مهندس مكتب فني حديث التخرج لديه معرفة جيدة بأنظمة ري اللاندسكيب — تشمل شبكات الرش، والري بالتنقيط، وتصميم الـ Submainline، وإعداد جداول الكميات BOQ.">
+        A fresh graduate Technical Office Engineer with good knowledge in landscape irrigation systems — including sprinkler networks, drip irrigation, submainline design, and BOQ preparation.
+      </p>
+      <p class="reveal reveal-delay-2"
+         data-en="This portfolio shows my work and skills so far. I'm looking for my first job where I can learn, grow, and do my best every day."
+         data-ar="هذا الموقع يعرض أعمالي ومهاراتي حتى الآن. أبحث عن أول فرصة عمل أتعلم فيها وأنمو وأقدم أفضل ما لديّ كل يوم.">
+        This portfolio shows my work and skills so far. I'm looking for my first job where I can learn, grow, and do my best every day.
+      </p>
+      <div class="about-details reveal reveal-delay-3">
+        <div class="about-detail">
+          <span class="about-detail-label" data-en="Name" data-ar="الاسم">Name</span>
+          <span class="about-detail-value">Abdullah Hisham Radwan</span>
+        </div>
+        <div class="about-detail">
+          <span class="about-detail-label" data-en="Status" data-ar="الحالة">Status</span>
+          <span class="about-detail-value" data-en="Fresh Graduate" data-ar="حديث التخرج">Fresh Graduate</span>
+        </div>
+        <div class="about-detail">
+          <span class="about-detail-label" data-en="Specialization" data-ar="التخصص">Specialization</span>
+          <span class="about-detail-value" data-en="Irrigation Design & Technical Office" data-ar="تصميم الري والمكتب الفني">Irrigation Design & Technical Office</span>
+        </div>
+        <div class="about-detail">
+          <span class="about-detail-label" data-en="Available For" data-ar="متاح لـ">Available For</span>
+          <span class="about-detail-value" data-en="Full-time & Freelance" data-ar="دوام كامل وفريلانس">Full-time & Freelance</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="projects-header">
+    <div>
+      <div class="section-label reveal" data-en="Portfolio" data-ar="أعمالي">Portfolio</div>
+      <div class="section-title reveal" data-en="Selected <em>Projects</em>" data-ar="مشاريع <em>مختارة</em>">Selected <em>Projects</em></div>
+    </div>
+    <div class="projects-filter reveal">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Landscape</button>
+      <button class="filter-btn">Technical</button>
+      <button class="filter-btn">Urban</button>
+    </div>
+  </div>
+  <div class="projects-grid">
+
+    <!-- PROJECT 1 — BIG -->
+    <div class="project-card big reveal">
+      <div class="project-thumb">
+        <div class="project-thumb-inner" style="background: linear-gradient(135deg, #1a3d2b, #2c5f42);">
+          📷 صورة المشروع الأكبر<br><small>1200×600px recommended</small>
+        </div><!-- ← ضع هنا صورة مشروعك الأهم -->
+        <span class="project-type-badge">Landscape Design</span>
+      </div>
+      <div class="project-info">
+        <h3>Project Name — Location</h3><!-- ← اسم المشروع والموقع -->
+        <p>Brief description of the project — scope, area, client type, and what makes it special.</p>
+        <!-- ← وصف قصير 2 جملة -->
+        <div class="project-meta">
+          <span>2024 &nbsp;·&nbsp; 5,000 m²</span><!-- ← سنة التنفيذ والمساحة -->
+          <div class="project-arrow"><svg viewBox="0 0 10 10"><path d="M1 9L9 1M9 1H3M9 1v6" stroke="white" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 2 -->
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-thumb">
+        <div class="project-thumb-inner" style="background: linear-gradient(135deg, #2c5f42, #3d7a57);">
+          📷 صورة المشروع
+        </div>
+        <span class="project-type-badge">Technical Office</span>
+      </div>
+      <div class="project-info">
+        <h3>Project Name</h3>
+        <p>Short description of this project and your role in it.</p>
+        <div class="project-meta">
+          <span>2023 &nbsp;·&nbsp; Residential</span>
+          <div class="project-arrow"><svg viewBox="0 0 10 10"><path d="M1 9L9 1M9 1H3M9 1v6" stroke="white" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 3 -->
+    <div class="project-card reveal reveal-delay-2">
+      <div class="project-thumb">
+        <div class="project-thumb-inner" style="background: linear-gradient(135deg, #4a7c59, #1a3d2b);">
+          📷 صورة المشروع
+        </div>
+        <span class="project-type-badge">Urban Design</span>
+      </div>
+      <div class="project-info">
+        <h3>Project Name</h3>
+        <p>Short description of this project and your role in it.</p>
+        <div class="project-meta">
+          <span>2023 &nbsp;·&nbsp; Public Space</span>
+          <div class="project-arrow"><svg viewBox="0 0 10 10"><path d="M1 9L9 1M9 1H3M9 1v6" stroke="white" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 4 -->
+    <div class="project-card reveal reveal-delay-3">
+      <div class="project-thumb">
+        <div class="project-thumb-inner" style="background: linear-gradient(135deg, #3d5c3d, #5a8a5a);">
+          📷 صورة المشروع
+        </div>
+        <span class="project-type-badge">Landscape Design</span>
+      </div>
+      <div class="project-info">
+        <h3>Project Name</h3>
+        <p>Short description of this project and your role in it.</p>
+        <div class="project-meta">
+          <span>2022 &nbsp;·&nbsp; Commercial</span>
+          <div class="project-arrow"><svg viewBox="0 0 10 10"><path d="M1 9L9 1M9 1H3M9 1v6" stroke="white" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label reveal" data-en="Expertise" data-ar="الخبرات">Expertise</div>
+  <div class="section-title reveal" style="max-width:500px;" data-en="Skills &amp; <em>Capabilities</em>" data-ar="المهارات <em>والقدرات</em>">
+    Skills &amp; <em>Capabilities</em>
+  </div>
+  <p class="reveal" style="margin-top:1.2rem; max-width:620px; font-size:.95rem; line-height:1.8; color:var(--sand); font-weight:300;"
+     data-en="Every project demands both technical precision and the right tools. My skills and software knowledge allow me to deliver accurate, professional results from the first drawing to the final BOQ."
+     data-ar="كل مشروع يحتاج دقة تقنية وأدوات مناسبة. مهاراتي ومعرفتي بالبرامج تمكّنني من تقديم نتائج دقيقة واحترافية من أول رسمة حتى آخر بند في الكميات.">
+    Every project demands both technical precision and the right tools. My skills and software knowledge allow me to deliver accurate, professional results from the first drawing to the final BOQ.
+  </p>
+
+  <div class="accordion-wrap reveal" style="margin-top:3rem; max-width:750px;">
+
+    <!-- Item 1 -->
+    <div class="acc-item open">
+      <div class="acc-header-static">
+        <span class="acc-title" data-en="Technical Office" data-ar="المكتب الفني">Technical Office</span>
+      </div>
+      <div class="acc-body">
+        <div class="acc-row"><span class="acc-dot"></span><span data-en="Irrigation Network Design" data-ar="تصميم شبكات الري">Irrigation Network Design</span></div>
+        <div class="acc-row"><span class="acc-dot"></span><span data-en="BOQ — Bill of Quantities" data-ar="جداول الكميات BOQ">BOQ — Bill of Quantities</span></div>
+        <div class="acc-row"><span class="acc-dot"></span><span data-en="As-Built Drawings" data-ar="رسومات As-Built">As-Built Drawings</span></div>
+        <div class="acc-row"><span class="acc-dot"></span><span data-en="Shop Drawings" data-ar="رسومات الورشة">Shop Drawings</span></div>
+      </div>
+    </div>
+
+    <!-- Item 2 -->
+    <div class="acc-item open">
+      <div class="acc-header-static">
+        <span class="acc-title" data-en="Programs" data-ar="البرامج">Programs</span>
+      </div>
+      <div class="acc-body">
+        <div class="acc-row"><span class="acc-dot"></span><span>AutoCAD</span></div>
+        <div class="acc-row"><span class="acc-dot"></span><span>RainCAD</span></div>
+        <div class="acc-row"><span class="acc-dot"></span><span>Microsoft Excel</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .accordion-wrap { display: flex; flex-direction: column; gap: 0; }
+
+  .acc-item {
+    border-top: 1px solid rgba(200,185,154,.2);
+  }
+  .acc-item:last-child { border-bottom: 1px solid rgba(200,185,154,.2); }
+
+  .acc-header {
+    width: 100%; background: none; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.6rem 0; gap: 1rem;
+    transition: background .2s;
+  }
+  .acc-header:hover .acc-title { color: var(--sand-light); }
+
+  .acc-left { display: flex; align-items: center; gap: 1.5rem; }
+
+  .acc-num {
+    font-family: 'Cormorant Garant', serif;
+    font-size: 1.8rem; font-weight: 300;
+    color: var(--copper); opacity: .6; line-height: 1;
+    min-width: 2.5rem;
+  }
+  .acc-title {
+    font-family: 'Cormorant Garant', serif;
+    font-size: 1.6rem; font-weight: 400;
+    color: var(--sand-light); letter-spacing: .03em;
+    transition: color .25s;
+  }
+  .acc-icon {
+    font-size: 1.5rem; color: var(--copper-light);
+    font-weight: 300; line-height: 1;
+    transition: transform .35s ease; display: block;
+    width: 2rem; text-align: center; flex-shrink: 0;
+  }
+  .acc-item.open .acc-icon { transform: rotate(45deg); }
+
+  .acc-header-static {
+    width: 100%;
+    display: flex; align-items: center;
+    padding: 1.6rem 0;
+  }
+
+  .acc-body {
+    max-height: 400px;
+    overflow: hidden;
+    padding: 0 0 1.8rem 1rem;
+  }
+
+  .acc-row {
+    display: flex; align-items: center; gap: 1rem;
+    padding: .7rem 0;
+    border-bottom: 1px solid rgba(200,185,154,.08);
+    font-size: .95rem; color: rgba(255,255,255,.55);
+    font-weight: 300; letter-spacing: .03em;
+    transition: color .2s;
+  }
+  .acc-row:last-child { border-bottom: none; }
+  .acc-row:hover { color: var(--sand-light); }
+
+  .acc-dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--copper); flex-shrink: 0;
+  }
+</style>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label reveal" data-en="Get In Touch" data-ar="تواصل معي">Get In Touch</div>
+  <div class="section-title reveal" data-en="Let's <em>Collaborate</em>" data-ar="لنعمل <em>معاً</em>">Let's <em>Collaborate</em></div>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-links">
+        <a href="mailto:abdullah.radwan009@gmail.com" class="contact-link reveal">
+          <div class="contact-link-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+          abdullah.radwan009@gmail.com
+        </a>
+        <a href="tel:+201016091624" class="contact-link reveal reveal-delay-1">
+          <div class="contact-link-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+          +20 101 609 1624
+        </a>
+        <a href="https://www.linkedin.com/in/abdullah-hisham-radwan" class="contact-link reveal reveal-delay-2" target="_blank">
+          <div class="contact-link-icon"><svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></div>
+          linkedin.com/in/abdullah-hisham-radwan
+        </a>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="John Doe">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="john@example.com">
+      </div>
+      <div class="form-group">
+        <label>Project Details</label>
+        <textarea rows="4" placeholder="Tell me about your project..."></textarea>
+      </div>
+      <button class="form-submit">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Abdullah Hisham Radwan</span>
+  <span class="footer-copy" data-en="© 2025 · Technical Office Engineer · Cairo" data-ar="© 2025 · مهندس مكتب فني · القاهرة">© 2025 · Technical Office Engineer · Cairo</span>
+</footer>
+
+<script>
+// ── Accordion ──
+function toggleAcc(btn) {
+  const item = btn.closest('.acc-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.acc-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ── Nav scroll effect ──
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── Scroll reveal ──
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+// ── Filter buttons ──
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// ── Contact form ──
+document.querySelector('.form-submit').addEventListener('click', () => {
+  const msg = document.documentElement.lang === 'ar'
+    ? 'شكراً! تم استلام رسالتك. 🌿'
+    : 'Thank you! Your message has been received. 🌿';
+  alert(msg);
+});
+
+// ── Language Toggle ──
+function setLang(lang) {
+  const isAr = lang === 'ar';
+  document.documentElement.lang = lang;
+  document.documentElement.dir  = isAr ? 'rtl' : 'ltr';
+
+  // toggle active button
+  document.getElementById('btn-en').classList.toggle('active', !isAr);
+  document.getElementById('btn-ar').classList.toggle('active',  isAr);
+
+  // swap body font for Arabic
+  document.body.style.fontFamily = isAr
+    ? "'Cairo', 'Jost', sans-serif"
+    : "'Jost', sans-serif";
+
+  // swap all data-en / data-ar text nodes
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const txt = isAr ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+    if (txt) el.innerHTML = txt;
+  });
+
+  // hero title
+  const heroTitle = document.querySelector('.hero-title');
+  if (heroTitle) {
+    heroTitle.innerHTML = isAr ? 'مهندس مكتب فني' : 'Technical Office Engineer';
+  }
+
+  // form labels & placeholders
+  const labels = {
+    en: { name:'Your Name', email:'Email Address', msg:'Project Details',
+          ph1:'John Doe', ph2:'john@example.com', ph3:'Tell me about your project...', btn:'Send Message →' },
+    ar: { name:'اسمك',     email:'البريد الإلكتروني', msg:'تفاصيل المشروع',
+          ph1:'محمد أحمد', ph2:'example@mail.com',   ph3:'أخبرني عن مشروعك...', btn:'أرسل رسالة ←' }
+  };
+  const L = isAr ? labels.ar : labels.en;
+  const formLabels = document.querySelectorAll('.form-group label');
+  const formInputs = document.querySelectorAll('.form-group input, .form-group textarea');
+  if (formLabels[0]) formLabels[0].textContent = L.name;
+  if (formLabels[1]) formLabels[1].textContent = L.email;
+  if (formLabels[2]) formLabels[2].textContent = L.msg;
+  if (formInputs[0]) formInputs[0].placeholder  = L.ph1;
+  if (formInputs[1]) formInputs[1].placeholder  = L.ph2;
+  if (formInputs[2]) formInputs[2].placeholder  = L.ph3;
+  const submitBtn = document.querySelector('.form-submit');
+  if (submitBtn) submitBtn.textContent = L.btn;
+}
+</script>
+</body>
+</html>
